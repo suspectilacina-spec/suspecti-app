@@ -150,7 +150,7 @@ window.SUSPECTI_EDITII = {
     titluPoveste: 'O seară în care și tu ai locul tău în poveste',
     afis: true,
     videoPoveste: ['/videos/v2/cina-peaky.mp4', '/images/v2/cina-peaky-poster.jpg', 'Momente de la o seară Suspecți la Cină'],
-    peScurt: ['🎭 **Personajul tău**, cu secrete', '🍽️ **Meniu festiv** inclus', '🥂 **Băuturi** incluse', '💃 **Petrecere** după cină'],
+    peScurt: ['🎭 **Personajul tău**, cu secrete', '🍽️ **Meniu festiv** inclus', '🥂 **Open bar** până la 03:00', '💃 **Petrecere** după cină'],
     poveste: [
       'Începem cu un **mystery dinner**. Primești povestea personajului tău și afli ce legături ai cu ceilalți invitați. Ai câteva lucruri de obținut, informații pe care alții le caută și motive să păstrezi unele detalii pentru tine.',
       'În sală sunt familii cu bani și relații complicate, prietenii de fațadă și oameni care ar prefera ca trecutul să rămână în trecut. **Iar tu ai locul tău în poveste.**',
@@ -163,7 +163,7 @@ window.SUSPECTI_EDITII = {
       '**Experiența de mystery dinner**, cu povestea și personajul tău.',
       '**Petrecerea de după mystery dinner**, cu muzică și dans.',
       '**Meniul festiv Festive Grandeur**, cu aperitive, salate, preparate calde, pește și fructe de mare, garnituri și candy bar.',
-      '**Băuturile din selecția evenimentului**, inclusiv cocktailuri, vin, spumant și opțiuni fără alcool.'
+      '**Open bar până la ora 03:00**, cu băuturile din selecția evenimentului, inclusiv cocktailuri, vin, spumant și opțiuni fără alcool.'
     ],
     preturi: [
       { label: 'Early Bird', price: '750 lei', perioada: 'până pe 13 noiembrie 2026', until: '2026-11-13' },
@@ -425,7 +425,7 @@ window.SUSPECTI_EDITII = {
     conditii: [
       '70 lei de persoană.',
       'Ofertă de grup 4 + 1 gratis: 56 lei de persoană.',
-      'Eveniment pentru adulți.',
+      'Vârsta minimă: 16 ani.',
       'Poți veni singur sau cu prietenii.'
     ],
     practic: [
@@ -455,7 +455,7 @@ window.SUSPECTI_EDITII = {
     ],
     conditii: [
       '120 lei de persoană.',
-      'Eveniment pentru adulți.',
+      'Vârsta minimă: 16 ani.',
       'Poți veni singur, în doi sau cu prietenii. Noi formăm echipele.'
     ],
     practic: [
