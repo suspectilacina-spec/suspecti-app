@@ -34,6 +34,10 @@
     if (!eb || !ev.bookable) return '';
     return '<p class="ed-eb"><span class="ed-eb-tag">' + esc(eb.label) + '</span><span><strong>' + esc(eb.price) + '</strong> până pe ' + esc(eb.termen) + '<small>apoi ' + esc(eb.apoi) + '</small></span></p>';
   }
+  // Costul final, cu tot cu comisionul de ticketing (doar la prețul întreg, pentru care e calculat).
+  function notaComision() {
+    return ev.comision && ev.total && !ev.earlyBird ? '<small>+ ' + esc(ev.comision) + ' comision de ticketing. Total: ' + esc(ev.total) + '</small>' : '';
+  }
   function blocOrganizare() {
     return '<section class="s-sec ed-org"><div class="s-wrap ed-org-in">' +
       '<p>Vrei să organizezi o experiență Suspecți pentru compania ta sau pentru un eveniment privat?</p>' +
@@ -108,7 +112,7 @@
     var fapte = '<div><dt>Când</dt><dd>' + esc(dataLunga) + '</dd></div>' +
       '<div><dt>Unde</dt><dd>' + esc(ev.venue) + '<small>' + esc(ev.city) + '</small></dd></div>' +
       (ev.durata ? '<div><dt>Durată</dt><dd>' + esc(ev.durata) + '</dd></div>' : '') +
-      '<div><dt>Preț</dt><dd>' + (ev.bookable ? esc(ev.price) + (ev.priceNote && !ev.earlyBird ? '<small>' + esc(ev.priceNote) + '</small>' : '') : esc(ev.status === 'anulat' ? 'Ediție anulată' : 'Bilete epuizate')) + '</dd></div>';
+      '<div><dt>Preț</dt><dd>' + (ev.bookable ? esc(ev.price) + (ev.priceNote && !ev.earlyBird ? '<small>' + esc(ev.priceNote) + '</small>' : '') + notaComision() : esc(ev.status === 'anulat' ? 'Ediție anulată' : 'Bilete epuizate')) + '</dd></div>';
     var areVideo = !!(ev.video && ev.poster);
     // Afișul ediției (când nu are video): orizontal pe calculator, vertical pe telefon (imgMobil), ales automat de browser.
     var afis = (!areVideo && (ev.imgMobil || C.afis)) ? '<picture class="ed-afis">' +
@@ -165,6 +169,7 @@
           '<strong>' + esc(p.price) + '</strong><span>' + esc(p.perioada) + '</span></div>';
       }).join('');
       var s6b = '<div class="ed-preturi">' + carduri + '</div>' + (C.preturiNota ? '<p class="ed-p" style="margin-top:16px;">' + fmt(C.preturiNota) + '</p>' : '') +
+        (ev.bookable && notaComision() ? '<p class="ed-p" style="margin-top:8px;">' + esc(ev.price) + ' ' + notaComision().replace(/<\/?small>/g, '') + ' de persoană.</p>' : '') +
         (ev.bookable ? '<div style="margin-top:18px;">' + etichetaPret() + butonBilet() + '</div>' : '');
       s6 = s6 + sectiune('preturi', 'Bilete', 'Prețuri', s6b);
     }

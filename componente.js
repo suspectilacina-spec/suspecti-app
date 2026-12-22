@@ -10,12 +10,11 @@ window.SuspectiUI = (function () {
     return m ? '/images/v2/' + (marime || 'g') + '-' + m[1] + '.webp' : src;
   }
 
-  // În liste (calendar, prima pagină) nu afișăm prețul: el apare pe pagina ediției, după click.
-  // Rămân doar starea (anulat / epuizat) și eticheta ofertei active (ex. „Early Bird · până pe 20 noiembrie”).
+  // În liste (calendar, prima pagină): prețul de acum, plus comisionul când îl știm; altfel starea (anulat / epuizat) și eticheta ofertei active (ex. „Early Bird · până pe 20 noiembrie”).
   function pret(ev) {
     if (!ev.bookable) return '<span class="ev-stare">' + (ev.status === 'anulat' ? 'Anulat' : 'Bilete epuizate') + '</span>';
-    if (ev.earlyBird) return '<span class="ev-pret"><span class="ev-eb">' + esc(ev.earlyBird.label) + ' · până pe ' + esc(ev.earlyBird.termen) + '</span></span>';
-    return '';
+    if (ev.earlyBird) return '<span class="ev-pret"><span class="ev-eb">' + esc(ev.earlyBird.label) + ' · până pe ' + esc(ev.earlyBird.termen) + '</span>' + esc(ev.price) + '</span>';
+    return ev.price ? '<span class="ev-pret">' + esc(ev.price) + (ev.comision ? '<small>+ ' + esc(ev.comision) + ' comision</small>' : '') + '</span>' : '';
   }
 
   var SCURT = { 'Cină': 'Suspecți la Cină', 'Party': 'Suspecți la Party', 'Brunch': 'Singing Brunch', 'Treasure Hunt': 'Treasure Hunt' };
@@ -24,7 +23,7 @@ window.SuspectiUI = (function () {
   function rand(ev) {
     var meta = [ev.dataScurta, ev.time, ev.durata].filter(Boolean).join(' · ');
     return '<li class="ev-row" data-city="' + esc(ev.city) + '" data-filtru="' + esc(ev.filtru) + '">' +
-      '<a class="ev-thumb' + (ev.thumbV ? ' ev-thumb-v' : '') + '" href="' + esc(ev.page) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(ev.thumb || img(ev.img, 't')) + '" alt=""" loading="lazy" width="480" height="360" style="object-position:' + esc(ev.pos || 'center 30%') + ';"></a>' +
+      '<a class="ev-thumb' + (ev.thumbV ? ' ev-thumb-v' : '') + '" href="' + esc(ev.page) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(ev.thumb || img(ev.img, 't')) + '" alt="" loading="lazy" width="480" height="360" style="object-position:' + esc(ev.pos || 'center 30%') + ';"></a>' +
       '<div class="ev-info">' +
       '<span class="ev-kick">' + esc(SCURT[ev.key] || ev.concept) + ' · ' + esc(ev.city) + '</span>' +
       '<h3 class="ev-title"><a href="' + esc(ev.page) + '">' + esc(ev.title) + '</a></h3>' +

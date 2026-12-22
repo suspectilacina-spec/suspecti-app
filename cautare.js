@@ -8,8 +8,8 @@
 
   // [titlu, adresă, descriere scurtă, cuvinte-cheie suplimentare]
   var PAGINI = [
-    ['Revelion 2027 · Scandalous Edition', '/revelion/scandalous-2027', 'Mystery dinner, meniu festiv, băuturi incluse și petrecere · 31 decembrie', 'revelion anul nou new year 31 decembrie scandalous petrecere meniu bauturi naive'],
-    ['Calendar & bilete', '/calendar', 'Toate evenimentele următoare și biletele', 'evenimente bilete date program cumpara bucuresti timisoara'],
+    ['Revelion 2027 · Scandalous Edition', '/revelion/scandalous-2027', 'Mystery dinner, meniu festiv, băuturi incluse și petrecere · 31 decembrie', 'revelion anul nou new year 31 decembrie scandalous petrecere meniu bauturi mancare pret cost loom naive magazinul bucuresti'],
+    ['Calendar & bilete', '/calendar', 'Toate evenimentele următoare și biletele', 'evenimente bilete pret preturi cost date program cumpara bucuresti timisoara'],
     ['Suspecți la Cină', '/cina', 'Mystery dinner cu personaje', 'mystery dinner cina crima personaj rol detectiv murder'],
     ['Balul lui Gatsby', '/cina#gatsby', 'Tematică Suspecți la Cină · anii ’20', 'gatsby anii 20 charleston elegant'],
     ['Peaky Blinders', '/cina#peaky', 'Tematică Suspecți la Cină · Birmingham, anii ’20', 'peaky blinders shelby'],
@@ -20,12 +20,13 @@
     ['Suspecți la Prima Vedere', '/primavedere', 'Seri pentru singles', 'singles prima vedere dating intalnire'],
     ['Suspecți la Automachiaj', '/automachiaj', 'Atelier de automachiaj', 'automachiaj machiaj atelier'],
     ['Suspecți la Povești', '/povesti', 'With a touch of Tarot', 'povesti tarot'],
-    ['Pentru companii', '/corporate', 'Team building, petreceri de Crăciun și evenimente corporate', 'companii corporate team building craciun firma oferta angajati'],
-    ['Evenimente private', '/private', 'Aniversări, petreceri private și grupuri', 'privat aniversare zi de nastere petrecere privata grup burlaci'],
+    ['Pentru companii', '/corporate', 'Team building, petreceri de Crăciun și evenimente corporate', 'companii corporate team building craciun firma oferta pret angajati'],
+    ['Evenimente private', '/private', 'Aniversări, petreceri private și grupuri', 'privat aniversare zi de nastere petrecere privata grup burlaci burlacite burlacie pret oferta'],
+    ['Voucher cadou', '/#cadou', 'Dăruiește o seară SUSPECȚI', 'voucher cadou card cadou surpriza pret'],
     ['Despre noi', '/despre', 'Povestea SUSPECȚI', 'despre echipa alexandra fondatoare poveste'],
     ['Colaboratori', '/colaboratori', 'Parteneri și locații', 'colaboratori parteneri locatii'],
-    ['Întrebări frecvente', '/intrebari', 'Răspunsuri despre bilete, roluri și participare', 'intrebari faq ajutor bilet rambursare singur'],
-    ['Termeni de participare', '/termeni', 'Condiții, rambursări, transferul biletului', 'termeni conditii rambursare anulare'],
+    ['Întrebări frecvente', '/intrebari', 'Răspunsuri despre bilete, roluri și participare', 'intrebari faq ajutor bilet rambursare retur transfer varsta copii meniu mancare durata tinuta dress code singur'],
+    ['Termeni de participare', '/termeni', 'Condiții, rambursări, transferul biletului', 'termeni conditii rambursare retur anulare transfer varsta'],
     ['Confidențialitate și cookie-uri', '/confidentialitate', 'Datele tale și preferințele pentru cookie-uri', 'confidentialitate gdpr cookie date personale']
   ];
 

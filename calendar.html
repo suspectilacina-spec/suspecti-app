@@ -164,7 +164,7 @@ input::placeholder{color:#9C8A8C;}
 <a href="/primavedere" class="cal-concept">
 <h3 style="font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:22px; margin:0;">Prima Vedere</h3>
 <p style="margin:0; color:#5A4649; font-size:15px;">O seară pentru cei care vor să cunoască pe cineva altfel decât din aplicații. Jocurile și discuțiile ghidate te ajută să intri ușor în vorbă, iar conversațiile pornesc firesc, la un pahar.</p>
-<p style="margin:0; font-size:15px; color:#241518;"><strong style="color:#A3172F;">Sippin’ Singles · joi, 3 decembrie 2026</strong><br>Locația o anunțăm în curând.</p>
+<p style="margin:0; font-size:15px; color:#241518;"><strong style="color:#A3172F;">Sippin’ Singles · Preînscrieri deschise</strong></p>
 <span class="cal-concept-mai">Află ce este →</span></a>
 <a href="/automachiaj" class="cal-concept">
 <h3 style="font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:22px; margin:0;">Automachiaj</h3>
@@ -183,7 +183,11 @@ input::placeholder{color:#9C8A8C;}
 <div id="preinscriere" style="max-width:760px; margin:48px auto 0; scroll-margin-top:24px;">
 
 <form id="form_calpref" style="display:flex; flex-direction:column; gap:20px; text-align:left; background:#FAF6F3; color:#241518; border-radius:20px; padding:26px; box-shadow:0 30px 60px -40px rgba(92,18,34,0.6);">
-<div style="display:flex; flex-direction:column; gap:10px;"><span style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; color:#5A4649;">Experiențele care te interesează *</span><div style="display:flex; flex-wrap:wrap; gap:8px;"><button type="button" class="cal-pchip-btn" data-label="Prima Vedere" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Prima Vedere</button>
+<div style="display:flex; flex-direction:column; gap:10px;"><span style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; color:#5A4649;">Experiențele care te interesează *</span><div style="display:flex; flex-wrap:wrap; gap:8px;"><button type="button" class="cal-pchip-btn" data-label="Suspecți la Cină" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Suspecți la Cină</button>
+<button type="button" class="cal-pchip-btn" data-label="Suspecți la Party" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Suspecți la Party</button>
+<button type="button" class="cal-pchip-btn" data-label="The Singing Brunch" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">The Singing Brunch</button>
+<button type="button" class="cal-pchip-btn" data-label="Treasure Hunt Adults" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Treasure Hunt Adults</button>
+<button type="button" class="cal-pchip-btn" data-label="Prima Vedere" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Prima Vedere</button>
 <button type="button" class="cal-pchip-btn" data-label="Automachiaj" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Automachiaj</button>
 <button type="button" class="cal-pchip-btn" data-label="Suspecți la Povești" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Suspecți la Povești</button>
 <button type="button" class="cal-pchip-btn" data-label="Treasure Hunt Family" aria-pressed="false" onclick="calTogglePChip(this)" style="min-height:44px; padding:0 18px; border-radius:999px; font-family:inherit; font-size:15px; font-weight:600; cursor:pointer; border:1px solid rgba(36,21,24,0.25); background:transparent; color:#241518;">Treasure Hunt Family</button></div>
@@ -208,8 +212,11 @@ input::placeholder{color:#9C8A8C;}
       var anyPicked = document.querySelectorAll('.cal-pchip-btn[aria-pressed="true"]').length > 0;
       if (!anyPicked) { document.getElementById('calNeedPick').style.display = ''; return; }
       if (!f.checkValidity()) { f.reportValidity(); return; }
-      var calMap = { 'Prima Vedere': SUSPECTI_EXP.primaVedere, 'Automachiaj': SUSPECTI_EXP.automachiaj, 'Suspecți la Povești': SUSPECTI_EXP.povesti, 'Treasure Hunt Family': SUSPECTI_EXP.thFamily };
-      var calExp = [].map.call(document.querySelectorAll('.cal-pchip-btn[aria-pressed="true"]'), function (b) { return calMap[b.getAttribute('data-label')]; }).filter(Boolean);
+      var E = SUSPECTI_EXP;
+      // Cină și Party: în Google Form există doar tematicile, așa că le bifăm pe toate („oricare tematică”).
+      var calMap = { 'Suspecți la Cină': [E.cinaGatsby, E.cinaDance, E.cinaPeaky, E.cinaDisco, E.cinaMafia], 'Suspecți la Party': [E.partyAddams, E.partyTropical, E.partyMafia],
+        'The Singing Brunch': E.brunch, 'Treasure Hunt Adults': E.thAdults, 'Prima Vedere': SUSPECTI_EXP.primaVedere, 'Automachiaj': SUSPECTI_EXP.automachiaj, 'Suspecți la Povești': SUSPECTI_EXP.povesti, 'Treasure Hunt Family': SUSPECTI_EXP.thFamily };
+      var calExp = [].concat.apply([], [].map.call(document.querySelectorAll('.cal-pchip-btn[aria-pressed="true"]'), function (b) { return calMap[b.getAttribute('data-label')]; })).filter(Boolean);
       var calWith = document.querySelector('.cal-pwith-btn[aria-pressed="true"]');
       suspectiTrimite(f, s, function () {
         return suspectiPreinscriere({ experiente: calExp, nume: suspectiVal('cpNume'), email: suspectiVal('cpEmail'), telefon: suspectiVal('cpTel'), oras: suspectiVal('cpOras'), cuCine: calWith ? calWith.getAttribute('data-label') : '', zi: suspectiVal('cpZi') });
@@ -258,7 +265,7 @@ function calPickPWith(btn) {
 <span style="font-size:11px; letter-spacing:0.2em; font-weight:700; color:#EBC1BE;">FACI UN CADOU?</span>
 <h3 style="font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:28px; line-height:1.15; margin:0;">Voucher <span style="font-family:'Great Vibes',cursive; font-weight:400; font-size:1.3em; line-height:0.9; color:#EBC1BE;">cadou</span></h3>
 <p style="margin:0; color:#D9C8C6;">Dăruiește o seară SUSPECȚI. Voucherul vine în format electronic și tipărit, este valabil trei luni și îl personalizăm pentru persoana care îl primește.</p>
-<div style="margin-top:8px;"><a href="https://wa.me/40755639871" target="_blank" rel="noopener noreferrer" class="btn" style="display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border-radius:999px; background:#A3172F; color:#FFFFFF; text-decoration:none; font-weight:600;">Comandă un voucher</a></div>
+<div style="margin-top:8px;"><a href="https://wa.me/40755639871?text=Bun%C4%83!%20Vreau%20s%C4%83%20comand%20un%20voucher%20cadou%20Suspec%C8%9Bi." target="_blank" rel="noopener noreferrer" class="btn" style="display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border-radius:999px; background:#A3172F; color:#FFFFFF; text-decoration:none; font-weight:600;">Comandă un voucher</a></div>
 </div>
 </div>
 </section>
@@ -275,7 +282,7 @@ function calPickPWith(btn) {
 <div style="display:flex; flex-direction:column; gap:4px;"><label for="clEmail" style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; color:#5A4649;">Email *</label><input id="clEmail" type="email" required="" autocomplete="email" placeholder="nume@exemplu.ro" style="width:100%; font-size:16px; color:#241518; background:transparent; border:0; border-bottom:1px solid rgba(36,21,24,0.3); padding:10px 0; border-radius:0;"></div>
 <div style="display:flex; flex-direction:column; gap:4px;"><label for="clCity" style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; color:#5A4649;">Oraș *</label><select id="clCity" required="" style="width:100%; font-size:16px; color:#241518; background:transparent; border:0; border-bottom:1px solid rgba(36,21,24,0.3); padding:10px 0; border-radius:0;"><option value="">Alege</option><option>București</option><option>Timișoara</option><option>Alt oraș</option></select></div>
 </div>
-<label for="clConsent" style="display:flex; gap:10px; align-items:flex-start; font-size:14px; color:#5A4649;"><input id="clConsent" type="checkbox" required="" style="margin-top:4px; width:18px; height:18px; accent-color:#A3172F;"> <span>Sunt de acord cu prelucrarea datelor pentru a primi noutăți. Vezi <a href="#newsletter">Confidențialitate</a>.</span></label>
+<label for="clConsent" style="display:flex; gap:10px; align-items:flex-start; font-size:14px; color:#5A4649;"><input id="clConsent" type="checkbox" required="" style="margin-top:4px; width:18px; height:18px; accent-color:#A3172F;"> <span>Sunt de acord cu prelucrarea datelor pentru a primi noutăți. Vezi <a href="/confidentialitate">Confidențialitate</a>.</span></label>
 <button type="submit" class="btn" style="align-self:flex-start; min-height:52px; padding:0 28px; border:0; border-radius:999px; background:#A3172F; color:#FFFFFF; font-size:16px; font-weight:600; cursor:pointer;">Mă abonez</button>
 </form>
 

@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
   document.getElementById('brunch-urmatoarea').innerHTML =
     '<span style="display:block; font-size:11px; letter-spacing:0.18em; font-weight:700; color:#A3172F;">URMĂTOAREA EDIȚIE</span>' +
-    '<p style="font-family:'Playfair Display',Georgia,serif; font-weight:500; font-size:26px; margin:6px 0 4px;">' + esc(ev.date) + ' · ' + esc(ev.time) + '</p>' +
+    '<p style="font-family:\'Playfair Display\',Georgia,serif; font-weight:500; font-size:26px; margin:6px 0 4px;">' + esc(ev.date) + ' · ' + esc(ev.time) + '</p>' +
     '<p style="margin:0 0 20px; color:#5A4649;">' + esc(ev.venue) + ', ' + esc(ev.city) + ' · ' + esc(ev.price) + '</p>' +
     '<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;"><a href="' + esc(ev.link) + '" target="_blank" rel="noopener noreferrer" data-editie="The Singing Brunch" class="btn" style="display:inline-flex; align-items:center; min-height:54px; padding:0 28px; border-radius:999px; background:#A3172F; color:#FFFFFF; text-decoration:none; font-weight:600;">Cumpără bilet</a>' +
     '<a href="/calendar" class="btn" style="display:inline-flex; align-items:center; min-height:54px; padding:0 28px; border-radius:999px; border:1px solid #A3172F; color:#A3172F; text-decoration:none; font-weight:600;">Alte ediții</a></div>';
