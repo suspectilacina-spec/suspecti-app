@@ -8,7 +8,12 @@
   var PAGINA = '/revelion/scandalous-2027';
   var BILET = 'https://bilete.suspectilacina.com/suspecti-la-revelion-2027-scandalous-edition-5197';
   var SFARSIT = new Date('2027-01-01T00:00:00+02:00');
-  if (new Date() >= SFARSIT) return;
+  function laStart(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
+  // După Revelion dispare și eticheta „Revelion 2027” de lângă logo, scrisă direct în pagini.
+  if (new Date() >= SFARSIT) {
+    laStart(function () { [].forEach.call(document.querySelectorAll('.snav-rev'), function (a) { a.remove(); }); });
+    return;
+  }
   var cale = location.pathname.replace(/\/+$/, '') || '/';
 
   function citeste(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -25,6 +30,8 @@
       '.rv-banda-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#A3172F !important;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;}' +
       '.rv-banda-btn:hover{background:#FBF3F1;}' +
       '@media (max-width:519px){.rv-banda-in{padding:10px 14px;gap:10px;}.rv-banda-t{font-size:16px;}.rv-banda-t b{display:block;font-size:20px;margin:0;}.rv-banda-t span{display:block;}.rv-banda-btn{min-height:40px;font-size:16px;}}' +
+      '.rv-meniu{display:flex;align-items:center;min-height:48px;margin:8px 0 6px;padding:0 16px;border-radius:14px;background:#A3172F;color:#FFFFFF;text-decoration:none;font-size:17px;font-weight:800;}' +
+      '.rv-meniu::before{content:"✦";margin-right:8px;font-size:13px;color:#EBC1BE;}' +
       '.rv-pop{position:fixed;inset:0;z-index:1500;background:rgba(14,4,7,0.72);display:flex;align-items:center;justify-content:center;padding:16px;animation:rvf .25s ease-out;}' +
       '.rv-pop-box{position:relative;width:100%;max-width:460px;background:#0E0E0E;color:#FBF3F1;border-radius:22px;overflow:hidden;border:1px solid rgba(235,193,190,0.25);box-shadow:0 40px 80px -24px rgba(0,0,0,0.85);font-family:Manrope,system-ui,sans-serif;}' +
       '.rv-pop-box img{display:block;width:100%;height:auto;aspect-ratio:800/420;object-fit:cover;}' +
@@ -56,8 +63,20 @@
     header.parentNode.insertBefore(d, header);
   }
 
+  // Primul link din meniul de pe telefon.
+  function inMeniu() {
+    var nav = document.querySelector('nav[aria-label="Meniu mobil"]');
+    if (!nav || nav.querySelector('.rv-meniu')) return;
+    var a = document.createElement('a');
+    a.href = PAGINA;
+    a.className = 'rv-meniu';
+    a.textContent = 'Revelion 2027';
+    nav.insertBefore(a, nav.firstChild);
+  }
+
   function popup() {
-    if (cale.indexOf('/revelion') === 0) return;
+    // Fără pop-up pe pagina Revelionului și în calendar: acolo omul se uită deja la evenimente.
+    if (cale.indexOf('/revelion') === 0 || cale.toLowerCase().indexOf('/calendar') === 0) return;
     // O singură dată: la prima intrare pe site (pe orice pagină). După ce a fost văzut, nu mai apare.
     if (citeste('suspecti_revelion_pop_vazut')) return;
     try { if (sessionStorage.getItem('suspecti_revelion_pop_vazut')) return; } catch (e) {}
@@ -70,6 +89,9 @@
     })();
     function arata() {
       if (document.querySelector('.rv-pop')) return;
+      // Pe prima pagină nu acoperim lista de evenimente, dacă omul a ajuns deja la ea.
+      var lista = acasa && document.getElementById('urmeaza');
+      if (lista && lista.getBoundingClientRect().top < window.innerHeight * 0.6) return;
       var ultimul = document.activeElement;
       var p = document.createElement('div');
       p.className = 'rv-pop';
@@ -102,6 +124,6 @@
   // Pe prima pagină Revelionul apare doar ca pop-up (fără bandă), ca primul ecran să rămână curat.
   var acasa = cale === '/' || cale === '/index' || cale === '/index.html';
   var corporate = cale.indexOf('/corporate') === 0;
-  function start() { stiluri(); if (!acasa && !corporate) banda(); popup(); }
+  function start() { stiluri(); inMeniu(); if (!acasa && !corporate) banda(); popup(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

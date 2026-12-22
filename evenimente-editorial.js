@@ -14,6 +14,7 @@
      price   prețul afișat (în loc de cel calculat din AmBilet)
      tiers   prețuri cu termen: [{ until: 'AAAA-LL-ZZ', price: '149 lei', label: 'Early Bird' }]
      notaPret  eticheta de lângă preț (ex. 'SOLD OUT · ...'); un preț cu termen activ o înlocuiește
+     comision, total  comisionul AmBilet și suma finală de plată, afișate sub preț (se completează împreună)
      extra   mențiuni sub preț          prize  premiul ediției
      hidden  true = nu se afișează pe site, deși e publicat în AmBilet
    Textele lungi ale paginii de ediție sunt în editii-continut.js. */
@@ -102,10 +103,11 @@ window.SUSPECTI_EDITORIAL = {
   '5197': {
     page: '/revelion/scandalous-2027', concept: 'Suspecți la Revelion', title: 'Scandalous Edition',
     tip: 'Mystery Dinner, meniu festiv, băuturi incluse și petrecere',
-    venue: 'Loom · Magazinul București, etaj 4',
+    venue: 'Loom by Naive · Magazinul București, etaj 4',
     img: '/images/revelion/scandalous-desktop.webp', pos: 'right center',
     thumb: '/images/revelion/scandalous-vertical.webp', thumbV: true, // afișul vertical, pentru cardurile din calendar
     price: '885 lei',
+    comision: '64,25 lei', total: '949,25 lei', // AmBilet: 6% + TVA 21% la comision; se schimbă odată cu prețul
     tiers: [
       { until: '2026-11-13', price: '750 lei', label: 'Early Bird' },
       { until: '2026-11-30', price: '819 lei', label: 'Second Wave' }

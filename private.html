@@ -229,7 +229,7 @@ input::placeholder{color:#9C8A8C;}
 <div class="of-f"><label for="evNume">Nume *</label><input id="evNume" type="text" autocomplete="name" required></div>
 <div class="of-f"><label for="evTel">Telefon *</label><input id="evTel" type="tel" autocomplete="tel" required></div>
 <div class="of-f of-full"><label for="evEmail">Email *</label><input id="evEmail" type="email" autocomplete="email" required></div>
-<div class="of-f"><label for="evOcazie">Ocazia *</label><select id="evOcazie" required><option value="">Alege</option><option>Aniversare</option><option>Majorat</option><option>Petrecere între prieteni</option><option>Altă ocazie</option></select></div>
+<div class="of-f"><label for="evOcazie">Ocazia *</label><select id="evOcazie" required><option value="">Alege</option><option>Aniversare</option><option>Majorat</option><option>Petrecere între prieteni</option><option>Burlăcie</option><option>Altă ocazie</option></select></div>
 <div class="of-f"><label for="evOras">Oraș *</label><select id="evOras" required><option value="">Alege</option><option>București</option><option>Timișoara</option><option>Alt oraș</option></select></div>
 <div class="of-f"><label for="evData">Data sau perioada *</label><input id="evData" type="text" placeholder="Ex: sfârșit de noiembrie" required></div>
 <div class="of-f"><label for="evNr">Număr aproximativ de participanți *</label><input id="evNr" type="number" inputmode="numeric" min="1" placeholder="De la 25" required></div>
@@ -303,6 +303,7 @@ input::placeholder{color:#9C8A8C;}
 <div class="mbar" style="position:sticky; bottom:0; z-index:40; display:flex; gap:10px; padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background:rgba(43,10,18,0.96); border-top:1px solid rgba(235,193,190,0.2);"><a href="https://wa.me/40755639871" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; border-radius:999px; border:1px solid rgba(251,243,241,0.35); color:#FBF3F1; text-decoration:none; font-weight:600; font-size:14px;">WhatsApp</a><a href="#oferta" style="flex:1; display:inline-flex; align-items:center; justify-content:center; min-height:48px; border-radius:999px; background:#A3172F; color:#FFFFFF; text-decoration:none; font-weight:600;">Cere o ofertă</a></div>
 
 </div>
+<script>
 suspectiAlegeFormat('evFormat', 'oferta');
 suspectiOferta({
   form: 'privForm', eroare: 'evEroare', trimis: 'evTrimis', trimisTitlu: 'evTrimisTitlu', trimisText: 'evTrimisText', wa: 'evWa', mail: 'evMail',

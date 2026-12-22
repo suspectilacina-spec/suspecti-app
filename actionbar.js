@@ -27,7 +27,7 @@
     intrebari: ['SUSPECȚI', 'Calendar & bilete', '/calendar'],
     termeni: ['SUSPECȚI', 'Calendar & bilete', '/calendar'],
     confidentialitate: ['SUSPECȚI', 'Calendar & bilete', '/calendar'],
-    primavedere: ['Sippin’ Singles', 'Preînscrie-te', '#inscriere', 'Joi, 3 decembrie 2026 · Suspecți la Prima Vedere'],
+    primavedere: ['Sippin’ Singles', 'Preînscrie-te', '#inscriere', 'Suspecți la Prima Vedere · Preînscrieri deschise'],
     automachiaj: ['Suspecți la Automachiaj', 'Anunță-mă', '#inscriere'],
     povesti: ['Suspecți la Povești', 'Anunță-mă', '#inscriere'],
     corporate: ['Pentru companii', 'Cere o ofertă', '#oferta'],
@@ -75,6 +75,19 @@
       var s = SIMPLU[pagina];
       titlu = s[0]; detaliu = s[3] ? esc(s[3]) : '';
       buton = '<a href="' + s[2] + '" style="' + BTN + '">' + esc(s[1]) + '</a>';
+    }
+
+    // Treasure Hunt: butoanele „Cumpără bilet” și eticheta apar doar pentru varianta care are ediție în vânzare;
+    // fără ediție, butonul „Anunță-mă” duce la formular, cu varianta aleasă.
+    if (concept && concept.key === 'Treasure Hunt') {
+      var et = document.getElementById('th-eticheta');
+      if (et && edConcept.length) et.textContent = 'Bilete disponibile';
+      [].forEach.call(document.querySelectorAll('button[data-alege="adults"], button[data-alege="family"]'), function (b) {
+        var v = b.getAttribute('data-alege');
+        if (edConcept.some(function (e) { return varianta(e) === v; })) { b.textContent = 'Cumpără bilet'; return; }
+        b.removeAttribute('data-alege');
+        b.addEventListener('click', function () { stare.varianta = v; stare.oras = null; anunta(); });
+      });
     }
 
     var bara = document.createElement('div');

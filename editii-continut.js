@@ -227,7 +227,7 @@ window.SUSPECTI_EDITII = {
     dress: { titlu: 'Dress code Scandalous', text: '**BOLD LOOKS. WILD DETAILS.** **NEGRU · ROȘU · ALB.** Dantelă, piele sau accente de animal print. Bijuterii statement. O ținută elegantă, cu puțină extravaganță, în stilul tău.', culori: ['#111111', '#A3172F', '#FFFFFF'] },
     final: 'Rezervă-ți locul și pregătește-ți ținuta. Povestea personajului tău o afli mai târziu. Be bold. Be a little scandalous.',
     conditii: [
-      'Ne vedem la **Loom**, la etajul 4 al Magazinului București.',
+      'Ne vedem la **Loom by Naive**, la etajul 4 al Magazinului București.',
       '**Biletele nu sunt rambursabile.** Le poți transfera altei persoane doar dacă ne anunți în scris, cu numele noului participant, și primești confirmarea noastră.'
     ],
     faq: [
